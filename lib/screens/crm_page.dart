@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-class OrderMatrixPage extends StatelessWidget {
-  const OrderMatrixPage({super.key});
+class CRMPage extends StatelessWidget {
+  const CRMPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return _UnderConstructionPage(title: 'Order Matrix');
+    return _UnderConstructionPage(title: 'CRM');
   }
 }
 

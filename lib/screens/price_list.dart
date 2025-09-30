@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-class QuoteToolsPage extends StatelessWidget {
-  const QuoteToolsPage({super.key});
+class PriceListPage extends StatelessWidget {
+  const PriceListPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return _UnderConstructionPage(title: 'Quote Tools');
+    return _UnderConstructionPage(title: 'Price List');
   }
 }
 

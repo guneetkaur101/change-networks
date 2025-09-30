@@ -27,6 +27,7 @@ class _OrbitingAnimationState extends State<OrbitingAnimation>
     'assets/icons/switch.png',
     'assets/icons/partner.jpg',
     'assets/icons/router.jpg',
+    'assets/icons/partner.jpg',
     'assets/icons/switch.png',
   ];
 

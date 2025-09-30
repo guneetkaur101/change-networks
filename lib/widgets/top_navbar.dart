@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/services.dart';
 import '../providers/auth_provider.dart';
+import '../screens/home_screen.dart';
 
 class TopNavbar extends StatelessWidget {
   final VoidCallback onLoginPressed;
@@ -114,6 +115,7 @@ class TopNavbar extends StatelessWidget {
                     onSelected: (value) {
                       if (value == "logout") {
                         auth.logout();
+                        MainScaffold.globalKey.currentState?.changePage('Dashboard', 0);
                       }
                     },
                   ),

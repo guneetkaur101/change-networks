@@ -1,23 +1,45 @@
+// =============================================================
+// FILE: lib/screens/home_screen.dart
+// =============================================================
+
+import 'package:flutter/material.dart';
 
 import 'package:change_user/widgets/sidebar.dart';
-import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import '../providers/auth_provider.dart';
+import '../candidate list/candidate_list_page.dart';
+import '../jobs/job_lists.dart';
+import '../quote_modules/order_matrix_page.dart';
+import '../quote_modules/quote_matrix_page.dart';
+import '../quote_modules/quote_tools_page.dart';
 import '../widgets/top_navbar.dart';
-import '../screens/dashboard_page.dart';
-import '../screens/gallery_page.dart';
-import '../screens/products_page.dart';
-import '../screens/order_matrix_page.dart';
-import '../screens/quote_matrix_page.dart';
-import '../screens/quote_tools_page.dart';
-import '../screens/sales_matrix_page.dart';
-import '../screens/cisco_gpl_page.dart';
-import 'Login_Page.dart';
+
+// Siblings in /screens
+import 'dashboard_page.dart';
+import 'gallery_page.dart';
+import 'products_page.dart';
+
+import 'sales_matrix_page.dart';
+import 'cisco_gpl_page.dart';
+import 'stockList_page.dart';
+import 'cost_list.dart';
+import 'promotion__page.dart';
+import 'job_postings_page.dart';
+import 'analytics_dashboard_page.dart';
+import 'login_Page.dart';
+
+// Feature modules outside /screens
+import '../crm/crm_page.dart'; // <-- working CRM
+import '../products List/product_list_screen.dart';
+import '../Weight list/weight_list_page.dart';
+import '../Weight list/wl_api.dart';
+import '../access level/access_levels_page.dart';
+import '../profile/profile_page.dart';
+import '../teams/teams_page.dart';
 
 class MainScaffold extends StatefulWidget {
   const MainScaffold({super.key});
 
-  static final GlobalKey<_MainScaffoldState> globalKey = GlobalKey<_MainScaffoldState>();
+  static final GlobalKey<_MainScaffoldState> globalKey =
+  GlobalKey<_MainScaffoldState>();
 
   @override
   State<MainScaffold> createState() => _MainScaffoldState();
@@ -39,56 +61,95 @@ class _MainScaffoldState extends State<MainScaffold> {
   Widget _getPageWidget() {
     switch (_selectedPage) {
       case 'Dashboard':
-        // return const DashboardPage();
-        return  DashboardPage(onCardTap: changePage);
+        return DashboardPage(onCardTap: changePage);
+
       case 'Gallery':
         return const GalleryPage();
+
       case 'Products':
-        return const ProductsPage();
+        return const Placeholder();
+
+      case 'Promotion':
+        return const PromotionPage();
+
+      case 'Price List':
+      // Your newer product list screen
+        return const ProductListScreen();
+
+      case 'Cost List':
+        return const CostListPage();
+
       case 'Order Matrix':
         return const OrderMatrixPage();
+
       case 'Quote Matrix':
         return const QuoteMatrixPage();
+
       case 'Quote Tools':
         return const QuoteToolsPage();
+
       case 'Sales Matrix':
         return const SalesMatrixPage();
+
+      case 'CRM':
+      // Use the fully implemented CRM from ../crm/
+        return const CrmPage();
+
       case 'Cisco GPL':
         return const CiscoGplPage();
+
+      case 'Stock List':
+        return const StockListPage();
+
+      case 'Teams':
+        return const UsersPage();
+
+      case 'Weight List':
+        return WeightListPage();
+
+    // Keep spelling to match your sidebar label exactly
+      case 'Analystics dashboard':
+        return const AnalyticsDashboardPage();
+
+    // Settings
+      case 'Access Level':
+        return const AccessLevelsPage();
+      case 'Profile':
+        return const ProfileScreen();
+
+    // Careers
+      case 'Job Postings':
+        return const JobListsPage();
+
+      case 'Job Applications':
+        return const CandidateListPage();
+
       case 'Login':
         return const LoginPage();
 
-
       default:
         return DashboardPage(onCardTap: changePage);
-
     }
   }
 
-  // void _onSidebarSelect(String label, int index, [int? dropdownIndex]) {
-  //   setState(() {
-  //     _selectedPage = label;
-  //     _selectedIndex = index;
-  //     _selectedDropdownIndex = dropdownIndex;
-  //   });
-  // }
-
   @override
   Widget build(BuildContext context) {
-    // final auth = Provider.of<AuthProvider>(context);
     return Scaffold(
-      body: Column(
+      body: Row(
         children: [
-          TopNavbar(
-            // isLoggedIn: auth.isLoggedIn,
-            onLoginPressed: () => changePage('Login', 99), ),
-          SecondTopNavbar(
+          SideNavbar(
             selectedIndex: _selectedIndex,
             selectedDropdownIndex: _selectedDropdownIndex,
-            // onSelect: _onSidebarSelect,
             onSelect: changePage,
           ),
-          Expanded(child: _getPageWidget()),
+          Expanded(
+            child: Column(
+              children: [
+                TopNavbar(onLoginPressed: () => changePage('Login', 99)),
+                Expanded(child: _getPageWidget()),
+              ],
+            ),
+          ),
         ],
       ),
     );
@@ -100,22 +161,6 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MainScaffold();
-  }
-}
-
-class FeatureCard extends StatelessWidget {
-  final String title;
-  const FeatureCard({super.key, required this.title});
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      elevation: 2,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      child: Center(
-        child: Text(title, style: Theme.of(context).textTheme.titleMedium),
-      ),
-    );
+    return MainScaffold(key: MainScaffold.globalKey);
   }
 }

@@ -51,6 +51,8 @@ class _SecondTopNavbarState extends State<SecondTopNavbar> {
       _NavItem('Dashboard', Icons.dashboard_outlined),
       _NavItem('Gallery', Icons.photo_library_outlined),
       _NavItem('Products', Icons.inventory_2_outlined),
+      _NavItem('Cisco GPL', Icons.code),
+      if (loggedIn) _NavItem('Stock List', Icons.list_alt),
       if (loggedIn) _NavItem('Order Matrix', Icons.build),
       if (loggedIn)
         _NavItem.dropdown('Quote Module', Icons.menu_book_outlined, [
@@ -58,7 +60,6 @@ class _SecondTopNavbarState extends State<SecondTopNavbar> {
           _NavItem('Quote Tools', Icons.table_chart),
         ]),
       if (loggedIn) _NavItem('Sales Matrix', Icons.analytics),
-      _NavItem('Cisco GPL', Icons.code),
     ];
 
     return Container(

@@ -10,11 +10,24 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+#  excel: ^4.0.2
+  syncfusion_flutter_xlsio: ^29.1.38
+  path_provider: ^2.1.5
+  open_file: ^3.5.10
   provider: ^6.1.5
-  lottie: ^3.3.1
-
+  lottie: ^3.2.0
+  shimmer: ^3.0.0
+  encrypt: ^5.0.3
+  crypto: ^3.0.6
+  file_picker: ^10.3.2
+  dotted_border: ^2.0.0
+  dropdown_button2: ^2.3.9
+  pdf: ^3.10.8
+  printing: ^5.2.1
   animated_text_kit: ^4.2.3
+  share_plus: ^10.0.2
 #  url_launcher: ^6.3.2
+#  webview_flutter: ^4.2.1
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
 
@@ -38,6 +51,15 @@ dependencies:
   # Storage & File handling
   shared_preferences: ^2.3.2
   file_selector: ^1.0.3
+  excel: ^4.0.6
+  clipboard: ^2.0.2
+  file_saver: ^0.2.14
+  country_picker: ^2.0.27
+  country_flags: ^3.3.0
+  csv: ^6.0.0
+  flutter_secure_storage: ^9.2.2
+  in_app_review: ^2.0.8
+
 
 dev_dependencies:
   flutter_test:
@@ -50,3 +72,8 @@ flutter:
   assets:
     - assets/icons/
     - assets/animations/
+    - assets/samples/customer/Customer_List_Sample.xlsx
+    - assets/samples/customer/Customer_List_Reference.xlsx
+    - assets/avatars/am_image_1.png
+    - assets/avatars/am_image_2.png
+
